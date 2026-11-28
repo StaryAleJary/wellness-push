@@ -1,1 +1,15 @@
-26e8ea01ec764d67954af5b6a942a0ac
+name = "wellness-push"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://github.io"
+VAPID_SUBJECT = "mailto:hestiobot@gmail.com"
+
+[[kv_namespaces]]
+binding = "WELLNESS_KV"
+id = "26e8ea01ec764d67954af5b6a942a0ac"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
