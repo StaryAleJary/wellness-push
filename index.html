@@ -1,1 +1,307 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1689df">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Wellness – woda, waga, cukier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💧%3C/text%3E%3C/svg%3E">
+<style>
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root{--bg:#f3f7fa;--card:#fff;--tx:#1d2d3a;--mu:#6b7d8a;--bd:#dde7ee;--wa:#1688df;--wa2:#e4f1fb;--di:#2e9e5b;--di2:#e6f5ec;--gl:#e0454f;--or:#e89a2b;--ok:#2e9e5b;--glass:#f6f9fc;--gline:#9fb0c2;--ghand:#c9d4df;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1820;--card:#16242f;--tx:#e8f1f7;--mu:#93a7b5;--bd:#26394a;--wa:#3aa6ec;--wa2:#173349;--di:#43c27a;--di2:#183a29;--gl:#f06a73;--ok:#43c27a;--glass:#1a2b3d;--gline:#5d7389;--ghand:#3a4e63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1820;--card:#16242f;--tx:#e8f1f7;--mu:#93a7b5;--bd:#26394a;--wa:#3aa6ec;--wa2:#173349;--di:#43c27a;--di2:#183a29;--gl:#f06a73;--ok:#43c27a;--glass:#1a2b3d;--gline:#5d7389;--ghand:#3a4e63;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(115deg,#1689df,#0a6fc2);color:#fff;padding:16px 18px 42px;position:relative;overflow:hidden}
+header h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.4px;position:relative;z-index:1}header p{margin:2px 0 0;font-size:13px;opacity:.85;position:relative;z-index:1}
+header svg{position:absolute;left:0;bottom:-1px;width:200%;height:32px;animation:wv linear infinite}header svg.a{animation-duration:14s;opacity:.4}header svg.b{animation-duration:9s;animation-direction:reverse}
+@keyframes wv{to{transform:translateX(-50%)}}
+main{max-width:520px;margin:0 auto;padding:6px 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0}
+h2{margin:0 0 8px;font-size:18px}h3{margin:0;font-size:16px}.mu{color:var(--mu);font-size:13px}
+.row{display:flex;align-items:center;gap:8px}.sp{justify-content:space-between}
+button,select,input{font:inherit;color:var(--tx)}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);min-width:0}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+.btn{background:var(--wa);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer;transition:transform .12s,filter .15s}.btn:active{transform:scale(.95)}
+.btn.g{background:var(--wa2);color:var(--wa)}.btn.d{background:transparent;color:var(--gl)}.btn.sm{padding:6px 10px;font-size:13px}.btn:disabled{opacity:.45}
+.di .btn:not(.g):not(.d){background:var(--di)}.di .btn.g{background:var(--di2);color:var(--di)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,nav button:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;border:0;padding:9px 0;color:var(--mu);font-size:11px;cursor:pointer;position:relative}nav button.on{color:var(--wa);font-weight:700}nav b{display:block;font-size:20px;transition:transform .25s}nav button.on b{transform:translateY(-2px) scale(1.15)}
+.bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;transform-origin:left}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.ent{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.ring{--p:0;--c:var(--wa);width:108px;height:108px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center;flex:none}
+.ring div{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.2}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:10px 0}.seg button{padding:10px 2px;border:1.5px solid var(--bd);background:var(--card);border-radius:10px;cursor:pointer;font-size:14px;transition:background .2s,border-color .2s}.seg button.on{border-color:var(--wa);background:var(--wa2);color:var(--wa);font-weight:600}
+.di .seg button.on{border-color:var(--di);background:var(--di2);color:var(--di)}
+.tile{cursor:pointer;display:block;width:100%;text-align:left;transition:transform .12s}.tile:active{transform:scale(.98)}
+.ok{color:var(--ok)}.bad{color:var(--gl)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:up .3s cubic-bezier(.22,1,.36,1)}
+.item{padding:10px;border-bottom:1px solid var(--bd);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+video{width:100%;border-radius:12px;background:#000}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mu);display:inline-block;margin-right:6px}.dot.on{background:var(--ok);animation:pl 1.6s infinite}
+.chk{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--tx);margin:4px 0}.chk input{width:22px;height:22px;padding:0;flex:none}
+.cw{position:relative;margin:8px -14px 0}canvas{width:100%;height:clamp(260px,72vw,360px);display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.zc{position:absolute;top:4px;right:10px;display:flex;gap:6px}.zc button{width:40px;height:40px;font-size:22px;padding:0;border:1px solid var(--bd);background:var(--card);border-radius:9px;color:var(--wa)}
+.gi{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .15s;border-radius:10px;padding-left:6px;padding-right:6px}.gi.pr{background:var(--wa2)}
+summary{cursor:pointer;color:var(--wa)}
+/* dzbanek */
+.jug{display:flex;justify-content:center;height:min(46vh,330px)}.jug svg{height:100%;width:auto}
+.g-body{fill:var(--glass)}.g-edge{stroke:var(--gline)}.g-ho{stroke:var(--ghand)}.g-hi{stroke:var(--card)}.g-tick{stroke:var(--gline)}.g-lbl{fill:var(--mu);font-size:9px;font-weight:600}
+.wgrp{transition:transform 1.1s cubic-bezier(.22,1,.36,1)}.w-back{animation:wave 5s linear infinite}.w-front{animation:wave 3.2s linear infinite reverse}
+@keyframes wave{to{transform:translateX(-160px)}}
+.bub{animation:rise 3.6s infinite ease-in;opacity:0}.bub:nth-of-type(2){animation-delay:1.2s}.bub:nth-of-type(3){animation-delay:2.3s}.bub:nth-of-type(4){animation-delay:.6s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}30%{opacity:.6}100%{transform:translateY(-90px);opacity:0}}
+/* animacje */
+@keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(40px)}}@keyframes pl{50%{box-shadow:0 0 0 6px rgba(46,158,91,.2)}}
+@keyframes rg{from{--p:0}}@keyframes gw{from{transform:scaleX(0)}}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.enter>*{animation:in .45s cubic-bezier(.22,1,.36,1) both}.enter>*:nth-child(2){animation-delay:.06s}.enter>*:nth-child(3){animation-delay:.12s}.enter>*:nth-child(4){animation-delay:.18s}.enter>*:nth-child(n+5){animation-delay:.24s}
+.enter .ring{animation:rg 1s .15s cubic-bezier(.22,1,.36,1) both}.enter .bar i{animation:gw .9s .2s cubic-bezier(.22,1,.36,1) both}.new{animation:pop .35s both}
+.rot{display:none;position:fixed;inset:0;background:var(--bg);z-index:99;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+@media(orientation:landscape) and (max-height:520px){.rot{display:flex}}
+@media(prefers-reduced-motion:reduce){.enter>*,.enter .ring,.enter .bar i,.new,.modal,.sheet,.dot.on{animation:none!important}.btn,.tile,nav b{transition:none!important}}
+</style></head><body>
+<div class="rot"><div style="font-size:42px">📱</div><h2>Obróć telefon pionowo</h2><p class="mu">Aplikacja działa w widoku pionowym.</p></div>
+<header><h1 id="ht">💧 Wellness</h1><p id="hs"></p>
+<svg class="a" viewBox="0 0 2880 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 50 q180 -50 360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 V100 H0Z"/></svg>
+<svg class="b" viewBox="0 0 2880 100" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--bg)" d="M0 70 q180 -40 360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 V100 H0Z"/></svg></header>
+<main id="app"></main><nav id="nav"></nav><div id="md"></div>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),r0=Math.round,r1=x=>Math.round(x*10)/10,pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ds(new Date());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtT=d=>pad(d.getHours())+':'+pad(d.getMinutes()),fmtD=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();
+const def=()=>({prof:{sex:'k',age:30,h:165,w:75,gw:65,act:1.4,rate:.5,wg:2000,low:70,high:180},water:{},log:{},custom:[],wt:[],glu:[],rem:{on:false,from:8,to:20,every:2,last:0}});
+let S=def(),tab='home',date=today(),dsub='day',gp='7',gf='all',nextTag='none',A={},P={},anim=true,gv=null,G=null,glim=40,gq='';
+try{const x=JSON.parse(localStorage.getItem('wellness')||'{}');S={...def(),...x,prof:{...def().prof,...x.prof}}}catch(e){}
+const save=()=>{try{localStorage.setItem('wellness',JSON.stringify(S))}catch(e){}pushSoon()};
+function closeM(){stopCam();$('#md').innerHTML=''}
+const sel=(o,v)=>o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+/* okno z liczbą (cel wody, własna ilość) */
+let NQ={};
+function askNum(t,sub,val,min,max,pre,cb){NQ={min,max,cb};$('#md').innerHTML=`<div class="modal" onclick="if(event.target==this)closeM()"><div class="sheet"><h2>${t}</h2><p class="mu">${sub}</p>${pre.length?`<div class="g2" style="margin-bottom:10px">${pre.map(v=>`<button class="btn g" onclick="$('#nq').value=${v}">${v} ml</button>`).join('')}</div>`:''}<input id="nq" type="text" inputmode="numeric" data-n="i" maxlength="5" value="${val}" onkeydown="if(event.key=='Enter')okNum()"><div class="bad mu" id="ne" style="min-height:20px"></div><div class="row"><button class="btn g" onclick="closeM()">Anuluj</button><button class="btn" style="flex:1" onclick="okNum()">Zapisz</button></div></div></div>`;setTimeout(()=>$('#nq')&&$('#nq').focus(),250)}
+function okNum(){const v=parseInt($('#nq').value,10);if(!(v>=NQ.min&&v<=NQ.max)){$('#ne').textContent='Podaj wartość od '+NQ.min+' do '+NQ.max+' ml.';return}closeM();NQ.cb(v)}
+/* pola liczbowe: tylko cyfry (i jeden separator w polach dziesiętnych) */
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.n;if(!k)return;let v=t.value;if(k=='i')v=v.replace(/\D/g,'');else{v=v.replace(',','.').replace(/[^\d.]/g,'');const q=v.split('.');v=q.shift()+(q.length?'.'+q.join(''):'')}if(v!==t.value)t.value=v},true);
+/* ===== WODA ===== */
+const wl=()=>S.water[today()]||[],wtot=()=>wl().reduce((s,x)=>s+x.ml,0);
+let wY=188,wNext=188,justAdded=false;
+function addW(ml){if(!(ml>0&&ml<=2000))return;(S.water[today()]=wl()).push({ml,t:fmtT(new Date())});justAdded=true;save();render()}
+function undoW(){wl().pop();save();render()}function delW(i){wl().splice(i,1);save();render()}
+const setGoal=()=>askNum('Dzienny cel','Wybierz poziom lub wpisz własny.',S.prof.wg,500,6000,[1500,2000,2500,3000],v=>{S.prof.wg=v;save();render()});
+function vWater(){const g=S.prof.wg,t=wtot(),ratio=Math.min(1,t/g),L=wl(),from=wY;wNext=188-ratio*172;wY=wNext;const lb=f=>(g*f/1000).toFixed(1)+' L',last=L[L.length-1];
+const bub=[[75,130,3],[115,150,4],[140,120,2.5],[95,170,3]].map(b=>`<circle class="bub" cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#fff"/>`).join('');
+return `<div class="card" style="text-align:center"><div class="row sp"><div style="text-align:left"><div class="big ${t>=g?'ok':''}">${r0(t/g*100)}%</div><div class="mu">dziennego celu ${g} ml</div></div><button class="btn g" onclick="setGoal()">🎯 Cel</button></div>
+<div class="jug"><svg viewBox="0 0 220 245" fill="none" role="img" aria-label="Dzbanek z wodą"><defs><clipPath id="jc"><path d="M 48 42 L 38 58 C 36 62, 42 72, 42 86 L 38 206 C 38 222, 50 232, 68 232 L 138 232 C 156 232, 168 222, 168 206 L 164 86 C 164 72, 168 58, 168 42 Z"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0a7cc4"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity=".55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path class="g-ho" d="M 166 72 H 184 C 197 72, 206 82, 206 96 V 168 C 206 182, 197 192, 184 192 H 165" stroke-width="10" stroke-linecap="round"/><path class="g-hi" d="M 166 72 H 184 C 197 72, 206 82, 206 96 V 168 C 206 182, 197 192, 184 192 H 165" stroke-width="4" stroke-linecap="round"/>
+<path class="g-body" d="M 48 42 L 38 58 C 36 62, 42 72, 42 86 L 38 206 C 38 222, 50 232, 68 232 L 138 232 C 156 232, 168 222, 168 206 L 164 86 C 164 72, 168 58, 168 42 Z"/>
+<g clip-path="url(#jc)"><g id="wgrp" class="wgrp" style="transform:translateY(${from}px)"><path class="w-back" d="M 0 44 Q 40 34, 80 44 T 160 44 T 240 44 T 320 44 T 400 44 V 260 H 0 Z" fill="#7dd3fc" opacity=".6"/><path class="w-front" d="M 0 46 Q 40 56, 80 46 T 160 46 T 240 46 T 320 46 T 400 46 V 260 H 0 Z" fill="url(#wg)"/>${bub}</g></g>
+<path d="M 52 75 L 49 205 C 49 214, 54 220, 62 222 L 62 75 Z" fill="url(#sh)"/>
+<line class="g-tick" x1="138" y1="62" x2="154" y2="62" stroke-width="1.5" stroke-linecap="round"/><text class="g-lbl" x="108" y="65">${lb(1)}</text><line class="g-tick" x1="143" y1="104" x2="155" y2="104" stroke-width="1.5" stroke-linecap="round"/><text class="g-lbl" x="113" y="107">${lb(.75)}</text><line class="g-tick" x1="143" y1="146" x2="156" y2="146" stroke-width="1.5" stroke-linecap="round"/><text class="g-lbl" x="113" y="149">${lb(.5)}</text><line class="g-tick" x1="144" y1="188" x2="157" y2="188" stroke-width="1.5" stroke-linecap="round"/><text class="g-lbl" x="114" y="191">${lb(.25)}</text>
+<path class="g-edge" d="M 48 42 L 36 58 C 34 62, 42 72, 42 86 L 38 206 C 38 222, 50 232, 68 232 L 138 232 C 156 232, 168 222, 168 206 L 164 86 C 164 72, 168 58, 168 42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="g2" style="border-top:1px solid var(--bd);padding-top:10px"><div><div class="mu">Wypito</div><b style="font-size:20px;color:var(--wa)">${t} ml</b></div><div><div class="mu">Pozostało</div><b style="font-size:20px" class="${t>=g?'ok':''}">${t>=g?'Cel osiągnięty':(g-t)+' ml'}</b></div></div></div>
+<div class="g3"><button class="btn g" onclick="addW(50)">+50 ml<br><span class="mu">Łyk</span></button><button class="btn" onclick="addW(100)">+100 ml<br><span style="font-size:12px;opacity:.8">Porcja</span></button><button class="btn g" onclick="askNum('Własna ilość','Ile wody chcesz dodać?','',1,2000,[],addW)">Własne<br><span class="mu">Wpisz ilość</span></button></div>
+<div class="card"><div class="row sp"><h2>Dzisiejsze picie</h2><button class="btn d sm" onclick="undoW()" ${L.length?'':'disabled'}>Cofnij</button></div><div class="mu" style="margin-bottom:4px">Wpisów: <b>${L.length}</b> · Razem: <b>${t} ml</b>${last?' · ostatnio o '+last.t:''}</div>`+
+(L.length?L.map((x,i)=>[x,i]).reverse().map(([x,i],k)=>`<div class="ent ${k==0&&justAdded?'new':''}"><span class="mu" style="flex:1">${x.t}</span><b style="color:var(--wa)">+${x.ml} ml</b><button class="btn d sm" onclick="delW(${i})" aria-label="Usuń wpis">✕</button></div>`).join(''):'<p class="mu">Brak wpisów. Dodaj pierwszą porcję wody.</p>')+`</div>`}
+/* ===== DIETA ===== */
+const MEALS=['Śniadanie','II śniadanie','Obiad','Podwieczorek','Kolacja'];
+const DB=[["Pierś z kurczaka",110,23,0,1.5],["Ryż biały gotowany",130,2.7,28,.3],["Jajko kurze",143,12.6,.7,9.5,"g",55],["Chleb pszenny (kromka)",250,8,49,1.5,"g",30],["Mleko 2%",50,3.4,4.8,2,"ml"],["Banan",89,1.1,22.8,.3,"g",120],["Jabłko",52,.3,14,.2,"g",180],["Płatki owsiane",370,13,60,7],["Twaróg półtłusty",133,18,3.5,5],["Jogurt naturalny",61,4.3,6,3],["Makaron gotowany",131,5,25,1.1],["Ziemniaki gotowane",77,2,17,.1],["Oliwa z oliwek",884,0,0,100,"ml"],["Masło",740,.6,.7,82],["Łosoś",208,20,0,13],["Brokuł",34,2.8,7,.4],["Pomidor",18,.9,3.9,.2,"g",120],["Ser żółty",350,25,0,28],["Szynka drobiowa",100,18,1,2.5],["Woda",0,0,0,0,"ml"],["Cola",42,0,10.6,0,"ml"],["Czekolada mleczna",535,7,59,30],["Awokado",160,2,9,15,"g",150],["Masło orzechowe",600,25,12,50]].map((a,i)=>({id:'b'+i,n:a[0],k:a[1],p:a[2],c:a[3],f:a[4],u:a[5]||'g',pc:a[6]||0}));
+const prods=()=>[...S.custom,...DB],prod=id=>prods().find(p=>p.id===id)||{n:'(usunięty)',k:0,p:0,c:0,f:0,u:'g',pc:0};
+function goals(){const p=S.prof,bmr=10*p.w+6.25*p.h-5*p.age+(p.sex=='m'?5:-161),tdee=bmr*p.act,k=Math.max(p.sex=='m'?1500:1200,r0(tdee-p.rate*1100)),pr=r0(p.w*1.8),f=r0(k*.25/9);return{bmr:r0(bmr),tdee:r0(tdee),k,p:pr,f,c:Math.max(0,r0((k-pr*4-f*9)/4))}}
+function nut(e){const p=prod(e.pid),g=e.u=='szt.'?e.a*(p.pc||100):e.a,m=g/100;return{k:p.k*m,p:p.p*m,c:p.c*m,f:p.f*m}}
+const sum=l=>l.reduce((t,e)=>{const n=nut(e);return{k:t.k+n.k,p:t.p+n.p,c:t.c+n.c,f:t.f+n.f}},{k:0,p:0,c:0,f:0});
+const setSub=x=>{dsub=x;anim=true;render()};
+function vDiet(){return '<div class="di"><div class="seg">'+[['day','🍽️ Dziennik'],['wt','⚖️ Waga'],['pr','📦 Produkty']].map(a=>`<button class="${dsub==a[0]?'on':''}" onclick="setSub('${a[0]}')">${a[1]}</button>`).join('')+'</div>'+{day:vDay,wt:vWt,pr:vProd}[dsub]()+'</div>'}
+const shift=n=>{const d=new Date(date+'T12:00');d.setDate(d.getDate()+n);date=ds(d);anim=true;render()};
+function vDay(){const g=goals(),L=S.log[date]||[],t=sum(L),left=g.k-t.k;
+const mac=(n,v,gl,c)=>`<div><div class="row sp mu"><span>${n}</span><span>${r0(v)}/${gl} g</span></div><div class="bar"><i style="width:${Math.min(100,v/gl*100)}%;background:${c}"></i></div></div>`;
+let h=`<div class="row sp"><button class="btn g sm" onclick="shift(-1)" aria-label="Poprzedni dzień">‹</button><b>${new Date(date+'T12:00').toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</b><button class="btn g sm" onclick="shift(1)" aria-label="Następny dzień">›</button></div>
+<div class="card row" style="gap:16px"><div class="ring" style="--p:${Math.min(100,t.k/g.k*100)};--c:var(--di)"><div><b style="font-size:18px">${r0(Math.abs(left))}</b>${left>=0?'kcal zostało':'kcal ponad'}</div></div><div style="flex:1;display:grid;gap:6px"><div class="mu">Zjedzono <b style="color:var(--tx)">${r0(t.k)}</b> z ${g.k} kcal</div>${mac('Białko',t.p,g.p,'var(--wa)')}${mac('Węglowodany',t.c,g.c,'var(--or)')}${mac('Tłuszcze',t.f,g.f,'var(--gl)')}</div></div>`;
+MEALS.forEach((m,i)=>{const es=L.map((e,j)=>({e,j})).filter(x=>x.e.m==i);h+=`<div class="card"><div class="row sp"><h3>${m}</h3><span class="mu">${r0(sum(es.map(x=>x.e)).k)} kcal</span></div>`+es.map(({e,j})=>{const n=nut(e);return `<div class="ent"><div><div>${esc(prod(e.pid).n)}</div><div class="mu">${e.a} ${e.u} · B ${r0(n.p)} W ${r0(n.c)} T ${r0(n.f)}</div></div><div class="row"><b>${r0(n.k)}</b><button class="btn d sm" onclick="delE(${j})" aria-label="Usuń">✕</button></div></div>`}).join('')+`<button class="btn g" style="width:100%;margin-top:8px" onclick="openAdd(${i})">+ Dodaj produkt</button></div>`});return h}
+function delE(j){S.log[date].splice(j,1);save();render()}
+function openAdd(m){A={m,q:'',sel:null};drawAdd()}
+const match=(p,q)=>p.n.toLowerCase().includes(q)||(p.bc&&p.bc.includes(q));
+const listH=q=>{q=q.toLowerCase();return prods().filter(p=>match(p,q)).slice(0,60).map(p=>`<div class="item" onclick="pick('${p.id}')"><div>${esc(p.n)}${p.id[0]=='c'?' ⭐':''}<div class="mu">${p.bc?'▮ '+esc(p.bc):'na 100 '+p.u}</div></div><b>${p.k} kcal</b></div>`).join('')||'<p class="mu">Brak wyników.</p>'};
+function drawAdd(){let h=`<div class="modal di" onclick="if(event.target==this)closeM()"><div class="sheet"><div class="row sp"><h2>${MEALS[A.m]}</h2><button class="btn d sm" onclick="closeM()">Zamknij</button></div>`;
+if(!A.sel)h+=`<div class="row"><input id="q" placeholder="Szukaj produktu lub kodu…" value="${esc(A.q)}" oninput="A.q=this.value;$('#list').innerHTML=listH(A.q)"><button class="btn" onclick="scan()">▮▯ Skanuj</button></div><div id="list">${listH(A.q)}</div><button class="btn g" style="width:100%;margin-top:10px" onclick="editP(null,true)">+ Utwórz własny produkt</button>`;
+else{const p=A.sel,u=A.u;h+=`<h3>${esc(p.n)}</h3><div class="mu">na 100 ${p.u}: ${p.k} kcal · B ${p.p} · W ${p.c} · T ${p.f}</div><div class="g2"><div><label>Ilość</label><input id="am" type="text" inputmode="decimal" data-n="d" value="${A.a}" oninput="A.a=+this.value;prev()"></div><div><label>Jednostka</label><select onchange="A.u=this.value;A.a=this.value=='szt.'?1:100;drawAdd()"><option ${u==p.u?'selected':''}>${p.u}</option><option ${u=='szt.'?'selected':''}>szt.</option></select></div></div>${u=='szt.'?`<div class="mu">1 szt. = ${p.pc||100} ${p.u}</div>`:''}<div id="pv" class="card" style="background:var(--di2)"></div><div class="row"><button class="btn g" onclick="A.sel=null;drawAdd()">Wstecz</button><button class="btn" style="flex:1" onclick="addE()">Dodaj do dziennika</button></div>`}
+$('#md').innerHTML=h+'</div></div>';if(A.sel)prev()}
+const pick=id=>{const p=prod(id);A.sel=p;A.u=p.u;A.a=p.pc?1:100;if(p.pc)A.u='szt.';drawAdd()};
+function prev(){const n=nut({pid:A.sel.id,a:+A.a||0,u:A.u});$('#pv').innerHTML=`<b>${r0(n.k)} kcal</b><div class="mu">Białko ${r1(n.p)} g · Węglowodany ${r1(n.c)} g · Tłuszcze ${r1(n.f)} g</div>`}
+function addE(){if(!(A.a>0))return;(S.log[date]=S.log[date]||[]).push({m:A.m,pid:A.sel.id,a:A.a,u:A.u});save();closeM();render()}
+/* skaner kodów */
+let cam=null,camT=null,zx=null,bd=null;
+function stopCam(){clearInterval(camT);if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}}
+function zxRead(el){const w=el.videoWidth||el.width,h=el.videoHeight||el.height;if(!w||typeof ZXing=='undefined')return null;const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(el,0,0,w,h);
+try{if(!zx){zx=new ZXing.MultiFormatReader();const m=new Map(),F=ZXing.BarcodeFormat;m.set(ZXing.DecodeHintType.TRY_HARDER,true);m.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128]);zx.setHints(m)}return zx.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch(e){return null}}
+async function readCode(el){try{if('BarcodeDetector' in window){bd=bd||new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});const r=await bd.detect(el);if(r.length)return r[0].rawValue}}catch(e){}return zxRead(el)}
+async function scan(){$('#md').innerHTML=`<div class="modal di"><div class="sheet"><h2>Skanuj kod kreskowy</h2><video id="v" playsinline muted></video><p class="mu" id="cs">Zezwól na dostęp do aparatu, gdy pojawi się pytanie…</p><label class="btn g" style="display:block;text-align:center;margin:8px 0">📷 Zrób zdjęcie kodu<input type="file" accept="image/*" capture="environment" hidden onchange="photo(this)"></label><label>Lub wpisz kod ręcznie</label><div class="row"><input id="bc" inputmode="numeric" data-n="i" placeholder="np. 5900000000000"><button class="btn" onclick="code($('#bc').value.trim())">OK</button></div><button class="btn d" style="margin-top:8px" onclick="stopCam();drawAdd()">Anuluj</button></div></div>`;
+try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});const v=$('#v');if(!v){stopCam();return}v.srcObject=cam;await v.play();$('#cs').textContent='Skieruj aparat na kod kreskowy…';let busy=false;camT=setInterval(async()=>{if(busy)return;busy=true;const c=await readCode(v);busy=false;if(c){stopCam();code(c)}},350)}
+catch(e){stopCam();const s=$('#cs');if(s)s.textContent=(e&&e.name=='NotAllowedError')?'Brak zgody na aparat. Włącz go w uprawnieniach strony lub przeglądarki. Możesz też zrobić zdjęcie kodu albo wpisać go ręcznie.':'Aparat niedostępny (wymaga HTTPS). Zrób zdjęcie kodu lub wpisz go ręcznie.'}}
+async function photo(inp){const f=inp.files[0];if(!f)return;const s=$('#cs');s.textContent='Odczytuję kod ze zdjęcia…';try{const b=await createImageBitmap(f),c=await readCode(b);if(c){stopCam();return code(c)}}catch(e){}s.textContent='Nie udało się odczytać kodu – zrób ostrzejsze zdjęcie z bliska lub wpisz go ręcznie.'}
+async function code(c){c=String(c||'').replace(/[^0-9A-Za-z-]/g,'');if(!c)return;stopCam();const p=S.custom.find(x=>x.bc==c);if(p)return pick(p.id);
+$('#md').innerHTML=`<div class="modal di"><div class="sheet"><h2>Kod ${c}</h2><p class="mu">Szukam produktu w Open Food Facts…</p></div></div>`;let pre=null;
+try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+c+'.json?fields=product_name,nutriments'),j=await r.json();if(j.status==1){const n=j.product.nutriments||{};pre={n:j.product.product_name||'',bc:c,k:r0(n['energy-kcal_100g']||0),p:r1(n.proteins_100g||0),c:r1(n.carbohydrates_100g||0),f:r1(n.fat_100g||0)}}}catch(e){}
+editP(null,true,pre||{bc:c},pre?'Znaleziono w Open Food Facts. Sprawdź wartości i zapisz.':'Nie znaleziono produktu online. Uzupełnij dane z etykiety.')}
+/* własne produkty */
+function editP(id,fromAdd,pre,msg){const p={n:'',bc:'',k:'',p:'',c:'',f:'',u:'g',pc:'',...(id?S.custom.find(x=>x.id==id):{}),...(pre||{})};P={id,fromAdd};
+const f=(l,k,n)=>`<div><label>${l}</label><input id="f_${k}" ${n?'type="text" inputmode="decimal" data-n="d"':''} value="${esc(p[k]??'')}"></div>`;
+$('#md').innerHTML=`<div class="modal di"><div class="sheet"><h2>${id?'Edytuj':'Nowy'} produkt</h2>${msg?`<p class="mu">${msg}</p>`:''}${f('Nazwa','n')}${f('Kod kreskowy (opcjonalnie)','bc')}<label>Wartości na 100 g / 100 ml</label><div class="g2">${f('Kalorie (kcal)','k',1)}${f('Białko (g)','p',1)}${f('Węglowodany (g)','c',1)}${f('Tłuszcze (g)','f',1)}</div><div class="g2"><div><label>Jednostka podstawowa</label><select id="f_u">${sel(['g','ml'],p.u)}</select></div>${f('Waga 1 szt. (opcj.)','pc',1)}</div><div class="row" style="margin-top:12px"><button class="btn g" onclick="${fromAdd?'drawAdd()':'closeM()'}">Anuluj</button><button class="btn" style="flex:1" onclick="saveP()">Zapisz</button></div></div></div>`}
+function saveP(){const g=k=>$('#f_'+k).value,n=g('n').trim();if(!n||g('k')==='')return alert('Podaj nazwę i kalorie.');const o={n,bc:g('bc').trim(),k:+g('k'),p:+g('p')||0,c:+g('c')||0,f:+g('f')||0,u:g('u'),pc:+g('pc')||0};
+if(P.id)Object.assign(S.custom.find(x=>x.id==P.id),o);else{o.id='c'+Date.now();S.custom.unshift(o);if(P.fromAdd){save();return pick(o.id)}}save();closeM();render()}
+function delP(id){if(confirm('Usunąć produkt?')){S.custom=S.custom.filter(x=>x.id!=id);save();render()}}
+function vProd(){return `<div class="card"><h2>Moje produkty</h2><p class="mu">Własne produkty (na 100 g/ml, z wagą sztuki i kodem kreskowym) pojawiają się na liście przy dodawaniu posiłku. Kod można zeskanować przy dodawaniu produktu do posiłku.</p><button class="btn" onclick="editP(null)">+ Nowy produkt</button></div>`+(S.custom.length?`<div class="card">`+S.custom.map(p=>`<div class="ent"><div>${esc(p.n)}<div class="mu">${p.k} kcal/100 ${p.u}${p.pc?' · 1 szt. = '+p.pc+' '+p.u:''}${p.bc?' · ▮ '+esc(p.bc):''}</div></div><div class="row"><button class="btn g sm" onclick="editP('${p.id}')">Edytuj</button><button class="btn d sm" onclick="delP('${p.id}')" aria-label="Usuń">✕</button></div></div>`).join('')+`</div>`:'<p class="mu">Brak własnych produktów.</p>')}
+/* waga */
+function vWt(){const W=[...S.wt].sort((a,b)=>a.d<b.d?-1:1),gw=S.prof.gw,cur=W.length?W[W.length-1].w:S.prof.w,st=W.length?W[0].w:cur;
+let h=`<div class="card"><h2>Waga</h2><div class="row"><input id="nw" type="text" inputmode="decimal" data-n="d" placeholder="kg" value="${cur}"><input id="nd" type="date" value="${today()}"><button class="btn" onclick="addWt()">Zapisz</button></div></div>
+<div class="card"><div class="g3"><div><div class="mu">Start</div><b>${st} kg</b></div><div><div class="mu">Teraz</div><b>${cur} kg</b></div><div><div class="mu">Cel</div><b>${gw} kg</b></div></div><div class="g3" style="margin-top:8px"><div><div class="mu">Zrzucono</div><b style="color:var(--di)">${r1(st-cur)} kg</b></div><div><div class="mu">Do celu</div><b>${r1(Math.max(0,cur-gw))} kg</b></div><div><div class="mu">Prognoza</div><b>${cur>gw?new Date(Date.now()+(cur-gw)/S.prof.rate*7*864e5).toLocaleDateString('pl-PL',{month:'short',year:'numeric'}):'cel ✔'}</b></div></div><div class="bar" style="margin-top:12px"><i style="background:var(--di);width:${st>gw?Math.max(0,Math.min(100,(st-cur)/(st-gw)*100)):0}%"></i></div></div><div class="card"><h2>Wykres</h2>${wchart(W,gw)}</div>`;
+if(W.length)h+=`<div class="card">`+[...W].reverse().map(x=>`<div class="ent"><span>${new Date(x.d+'T12:00').toLocaleDateString('pl-PL')}</span><span class="row"><b>${x.w} kg</b><button class="btn d sm" onclick="delWt('${x.d}')" aria-label="Usuń">✕</button></span></div>`).join('')+`</div>`;return h}
+function wchart(W,gw){if(!W.length)return '<p class="mu">Dodaj pierwszy pomiar wagi, aby zobaczyć wykres.</p>';const w=340,h=190,L=34,R=10,T=12,B=22,ys=W.map(x=>x.w).concat(gw),mn=Math.floor(Math.min(...ys)-1),mx=Math.ceil(Math.max(...ys)+1),t0=new Date(W[0].d).getTime(),t1=new Date(W[W.length-1].d).getTime()||t0+1;
+const X=d=>L+(W.length<2?(w-L-R)/2:(new Date(d).getTime()-t0)/(t1-t0)*(w-L-R)),Y=v=>T+(mx-v)/(mx-mn)*(h-T-B);let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="font-size:10px">`;
+for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;s+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="${L-4}" y="${Y(v)+3}" text-anchor="end" fill="var(--mu)">${r1(v)}</text>`}
+return s+`<line x1="${L}" x2="${w-R}" y1="${Y(gw)}" y2="${Y(gw)}" stroke="var(--or)" stroke-dasharray="5 4"/><text x="${w-R}" y="${Y(gw)-4}" text-anchor="end" fill="var(--or)">cel ${gw}</text><polyline fill="none" stroke="var(--di)" stroke-width="2.5" points="${W.map(x=>X(x.d)+','+Y(x.w)).join(' ')}"/>`+W.map(x=>`<circle cx="${X(x.d)}" cy="${Y(x.w)}" r="3.5" fill="var(--di)"/>`).join('')+'</svg>'}
+function addWt(){const w=+$('#nw').value,d=$('#nd').value;if(!(w>20)||!d)return;S.wt=S.wt.filter(x=>x.d!=d);S.wt.push({d,w});S.prof.w=w;save();render()}
+function delWt(d){S.wt=S.wt.filter(x=>x.d!=d);save();render()}
+/* ===== GLUKOZA ===== */
+const TAG={before:{l:'🍽️ Przed',c:'#3aa6ec',m:'Pomiar przed posiłkiem'},after:{l:'🍴 Po',c:'#e89a2b',m:'Pomiar po posiłku'},none:{l:'○ Bez ozn.',c:'#93a7b5',m:'Pomiar nieoznaczony'}};
+const toMg=r=>r.unit=='mmol/L'?r.value*18.0182:r.value,gfmt=r=>r.unit=='mmol/L'?r1(r.value).toFixed(1):String(r0(r.value));
+const lvl=r=>{const v=toMg(r),lo=S.prof.low,hi=Math.max(lo+1,S.prof.high);return v<lo?'low':v>hi?'high':'ok'},lvT=l=>({ok:'W normie',low:'Poniżej normy',high:'Powyżej normy'}[l]);
+const LOG=[],glog=m=>{LOG.unshift(fmtT(new Date())+'  '+m);LOG.length=Math.min(LOG.length,30);const e=$('#lg');if(e)e.textContent=LOG.join('\n')};
+const sorted=()=>[...S.glu].sort((a,b)=>new Date(b.date)-new Date(a.date));
+function gsub(){const n=Date.now(),s=new Date();s.setHours(0,0,0,0);return S.glu.filter(r=>gp=='all'||(gp=='today'?new Date(r.date)>=s:new Date(r.date).getTime()>=n-gp*864e5)).sort((a,b)=>new Date(a.date)-new Date(b.date))}
+const gdata=()=>gsub().filter(r=>gf=='all'||(r.tag||'none')==gf);
+function addG(r){if(!r)return;if(S.glu.some(x=>x.seq===r.seq&&Math.abs(new Date(x.date)-new Date(r.date))<1000))return;S.glu.unshift(r);S.glu=S.glu.slice(0,2000);save();glog('Odebrano pomiar: '+gfmt(r)+' '+r.unit);render()}
+function manG(){const v=+$('#gv').value;if(!(v>10&&v<1000))return;addG({seq:'m'+Date.now(),value:v,unit:'mg/dL',date:new Date().toISOString(),tag:nextTag,source:'ręcznie'})}
+function glistH(){const q=gq.trim().toLowerCase(),all=sorted().filter(r=>!q||(r.note||'').toLowerCase().includes(q)||(r.flags||[]).join(' ').toLowerCase().includes(q)||fmtD(new Date(r.date)).includes(q)),sh=all.slice(0,glim);
+return (sh.length?sh.map(r=>{const d=new Date(r.date),l=lvl(r),t=r.tag||'none',nt=[...(r.flags||[]),r.note].filter(Boolean).join(' · ');return `<div class="ent gi" data-i="${S.glu.indexOf(r)}"><div><b class="${l=='ok'?'ok':'bad'}" style="font-size:24px">${gfmt(r)}</b> <span class="mu">${r.unit}</span><div class="mu">${TAG[t].l} · ${lvT(l)}</div>${nt?`<div class="mu">${esc(nt)}</div>`:''}</div><div style="text-align:right"><b class="${l=='ok'?'ok':'bad'}" style="font-size:22px;font-weight:500">${fmtT(d)}</b><div class="mu">${fmtD(d)}</div></div></div>`}).join(''):'<p class="mu">Brak pasujących pomiarów.</p>')+(all.length>glim?`<button class="btn g" style="width:100%;margin-top:8px" onclick="glim+=40;$('#gl').innerHTML=glistH();lp()">Pokaż więcej</button>`:'')}
+function lp(){document.querySelectorAll('.gi').forEach(el=>{let t=null,sx=0,sy=0;const c=()=>{clearTimeout(t);t=null;el.classList.remove('pr')};
+el.onpointerdown=e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;c();el.classList.add('pr');t=setTimeout(()=>{t=null;el.classList.remove('pr');if(navigator.vibrate)navigator.vibrate(25);openG(+el.dataset.i)},500)};
+el.onpointermove=e=>{if(t&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)c()};el.onpointerup=el.onpointercancel=el.onpointerleave=c;el.oncontextmenu=e=>e.preventDefault()})}
+function vGlu(){const all=sorted(),last=all[0],sub=gsub(),v=sub.map(toMg),lv=last&&lvl(last),col=lv=='ok'?'var(--ok)':'var(--gl)',ld=last&&new Date(last.date);
+const avg=a=>a.length?r0(a.reduce((s,x)=>s+toMg(x),0)/a.length):'—',gt=t=>sub.filter(r=>(r.tag||'none')==t);
+return `<div class="card row" style="gap:16px"><div class="ring" style="--p:100;--c:${last?col:'var(--bd)'}"><div style="color:${col}"><b style="font-size:34px;font-weight:300">${last?(lv=='ok'?'✓':'!'):'—'}</b></div></div><div style="flex:1;min-width:0"><div class="big" style="color:${last?col:'var(--mu)'}">${last?gfmt(last):'—'} <span style="font-size:16px;font-weight:400">${last?last.unit:'mg/dL'}</span></div>${last?`<div class="mu" style="margin-top:6px;line-height:1.7">🕒 ${fmtD(ld)} ${fmtT(ld)}<br>${TAG[last.tag||'none'].m}<br><b style="color:${col}">${lvT(lv)}</b></div>`:'<div class="mu">Połącz glukometr, aby pobrać wyniki lub wpisz wynik ręcznie.</div>'}</div></div>
+<div class="card"><div><i class="dot ${btOn?'on':''}"></i>${esc(btMsg)}</div><div class="g3" style="margin-top:10px"><button class="btn" onclick="btConnect()" ${btOn?'disabled':''}>ᛒ Połącz</button><button class="btn g" onclick="sync()" ${btOn?'':'disabled'}>↻ Historia</button><button class="btn g" onclick="btOff()" ${btOn?'':'disabled'}>Rozłącz</button></div><p class="mu">Włącz Bluetooth i glukometr ABRA SMART BT, połóż blisko telefonu i wybierz urządzenie w oknie Chrome.</p></div>
+<div class="card"><h2>Oznaczenie następnego pomiaru</h2><div class="seg">${Object.entries(TAG).map(([k,t])=>`<button class="${nextTag==k?'on':''}" onclick="nextTag='${k}';render()">${t.l}</button>`).join('')}</div><p class="mu">Zostanie przypisane do kolejnego nowego pomiaru z glukometru lub wpisanego ręcznie.</p><div class="row"><input id="gv" type="text" inputmode="numeric" data-n="i" maxlength="4" placeholder="Wynik ręczny (mg/dL)"><button class="btn" onclick="manG()">Dodaj</button></div></div>
+<div class="card"><div class="row sp"><select id="gpS" style="width:auto;flex:1" onchange="gp=this.value;gv=null;render()">${[['today','Dziś'],['7','7 dni'],['30','30 dni'],['90','90 dni'],['all','Cała historia']].map(a=>`<option value="${a[0]}" ${gp==a[0]?'selected':''}>${a[1]}</option>`).join('')}</select><button class="btn g" onclick="csv()">▣ CSV</button></div>
+<div class="cw"><canvas id="cv" aria-label="Wykres pomiarów glukozy"></canvas><div class="zc"><button onclick="gz(2)" aria-label="Oddal">−</button><button onclick="gz(.5)" aria-label="Przybliż">＋</button><button id="zr" onclick="gv=null;drawG()" hidden aria-label="Cały zakres">↺</button></div></div>
+<div class="row sp mu" style="margin-top:6px"><span>${Object.values(TAG).map(t=>`<span style="color:${t.c}">●</span> ${t.l}`).join(' ')}</span><span id="gc"></span></div><p class="mu">Rozsuń dwa palce na wykresie lub użyj ＋ i −, potem przeciągnij w bok. Dwukrotne stuknięcie przywraca cały zakres.</p>
+<div class="seg">${[['all','Wszystkie'],['before','Przed'],['after','Po'],['none','Bez ozn.']].map(a=>`<button class="${gf==a[0]?'on':''}" onclick="gf='${a[0]}';gv=null;render()">${a[1]}</button>`).join('')}</div>
+<div class="g4" style="margin-top:12px">${[['💧',sub],['🍎',gt('before')],['🍴',gt('after')],['○',gt('none')]].map(([n,a])=>`<div><b style="font-size:22px;font-weight:500">${avg(a)}</b><div class="mu">${n} mg/dL</div><div class="mu">ilość ${a.length}</div></div>`).join('')}</div>
+<p class="mu" style="margin-top:8px"><b>${gp=='all'?'Cała historia':gp=='today'?'Dziś':'Ostatnie '+gp+' dni'}</b> · ${v.length?'pomiarów: '+v.length:'brak pomiarów w okresie'}<br>Minimum: <b>${v.length?r0(Math.min(...v)):'—'}</b> · Maksimum: <b>${v.length?r0(Math.max(...v)):'—'}</b> mg/dL</p></div>
+<div class="card"><h2>Lista pomiarów</h2><input type="search" placeholder="Szukaj w notatkach lub dacie…" value="${esc(gq)}" oninput="gq=this.value;$('#gl').innerHTML=glistH();lp()"><p class="mu">Przytrzymaj pomiar, aby zobaczyć szczegóły i edytować.</p><div id="gl">${glistH()}</div></div>
+<details class="card"><summary>Komunikaty techniczne</summary><div id="lg" class="mu" style="white-space:pre-wrap;margin-top:8px">${esc(LOG.join('\n')||'Gotowa do połączenia z glukometrem.')}</div></details>
+<p class="mu">Nie jest to wyrób medyczny ani aplikacja zatwierdzona przez producenta. Nie używaj do decyzji terapeutycznych; zawsze porównuj z wyświetlaczem glukometru.</p>`}
+/* wykres z zoomem */
+function drawG(){const cv=$('#cv');if(!cv)return;const rc=cv.getBoundingClientRect(),dpr=Math.max(1,devicePixelRatio||1),w=rc.width,h=rc.height;if(!w)return;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const c=cv.getContext('2d');c.scale(dpr,dpr);
+const css=getComputedStyle(document.documentElement),cs=n=>css.getPropertyValue(n).trim(),mu=cs('--mu'),bd=cs('--bd'),D=gdata();$('#gc').textContent=D.length+' pomiarów';
+const H=36e5,DAY=864e5,d0=new Date();d0.setHours(0,0,0,0);const ts=D.map(r=>+new Date(r.date)),vl=D.map(toMg);let a=d0.getTime(),b=a+DAY;
+if(ts.length){const m=Math.min(...ts),q=Math.max(...ts),sp=Math.max(q-m,6*H),pd=sp*.07,mid=(m+q)/2;a=mid-sp/2-pd;b=mid+sp/2+pd}
+let t0=a,t1=b;if(gv){t0=Math.max(a,gv.s);t1=Math.min(b,gv.e);if(t1-t0>=b-a-1){gv=null;t0=a;t1=b}}$('#zr').hidden=!gv;
+const vis=vl.filter((v,i)=>ts[i]>=t0&&ts[i]<=t1),lo=S.prof.low,hi=Math.max(lo+1,S.prof.high);let mn=Math.min(...vis,lo),mx=Math.max(...vis,hi);const pp=(mx-mn)*.12;mn=Math.max(0,mn-pp);mx+=Math.max(8,pp);
+const L=40,R=10,T=14,B=30,pw=w-L-R,ph=h-T-B,y=v=>T+(mx-v)/(mx-mn)*ph,X=t=>L+(t-t0)/(t1-t0)*pw;G={L,pw,t0,t1,a,b,left:rc.left};
+c.fillStyle='rgba(58,166,236,.12)';c.fillRect(L,Math.max(T,y(hi)),pw,Math.max(0,Math.min(T+ph,y(lo))-Math.max(T,y(hi))));
+c.strokeStyle=bd;c.setLineDash([2,3]);c.lineWidth=1;c.font='12px system-ui';c.fillStyle=mu;c.textAlign='right';for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;c.beginPath();c.moveTo(L,y(v));c.lineTo(w-R,y(v));c.stroke();c.fillText(r0(v),L-6,y(v)+4)}
+const sp2=t1-t0,steps=[H,2*H,3*H,6*H,12*H,DAY,2*DAY,7*DAY,14*DAY,30*DAY],st=steps.find(s=>sp2/s<=5)||steps[9];c.textAlign='left';
+for(let t=d0.getTime()+Math.ceil((t0-d0.getTime())/st)*st;t<=t1;t+=st){const xx=X(t);c.beginPath();c.moveTo(xx,T);c.lineTo(xx,T+ph);c.stroke();const d=new Date(st<DAY?t:t+12*H),lab=st<DAY?(d.getHours()==0?pad(d.getDate())+'.'+pad(d.getMonth()+1):fmtT(d)):pad(d.getDate())+'.'+pad(d.getMonth()+1);if(xx+c.measureText(lab).width<w-R&&t<t1-st*.2)c.fillText(lab,xx+3,h-10)}
+c.setLineDash([]);if(!D.length){c.fillStyle=mu;c.font='15px system-ui';c.textAlign='center';c.fillText('Brak danych do wykresu',L+pw/2,T+ph/2);return}
+c.save();c.beginPath();c.rect(L,T-6,pw,ph+12);c.clip();c.strokeStyle=cs('--wa');c.lineWidth=2.5;c.lineJoin='round';c.beginPath();D.forEach((r,i)=>i?c.lineTo(X(ts[i]),y(vl[i])):c.moveTo(X(ts[i]),y(vl[i])));c.stroke();
+D.forEach((r,i)=>{if(ts[i]<t0||ts[i]>t1)return;c.beginPath();c.arc(X(ts[i]),y(vl[i]),6,0,7);c.fillStyle=TAG[r.tag||'none'].c;c.fill();c.strokeStyle=cs('--card');c.lineWidth=2;c.stroke()});c.restore();
+c.font='600 13px system-ui';c.textAlign='center';const pl=[];D.forEach((r,i)=>{if(ts[i]<t0||ts[i]>t1)return;const tx=gfmt(r),tw=c.measureText(tx).width,xx=Math.min(w-R-tw/2,Math.max(L+tw/2,X(ts[i]))),yy=y(vl[i]),ty=yy-12<T+8?yy+24:yy-12,bx=[xx-tw/2-2,ty-14,xx+tw/2+2,ty+3];if(pl.some(p=>bx[0]<p[2]&&bx[2]>p[0]&&bx[1]<p[3]&&bx[3]>p[1]))return;pl.push(bx);c.fillStyle=lvl(r)=='ok'?cs('--ok'):cs('--gl');c.fillText(tx,xx,ty)})}
+function setView(s,e){if(!G)return;const full=G.b-G.a,sp=Math.min(Math.max(e-s,72e5),full);if(sp>=full-1)gv=null;else{s=Math.min(Math.max(s,G.a),G.b-sp);gv={s,e:s+sp}}drawG()}
+const gz=f=>{if(!G)return;const m=(G.t0+G.t1)/2,sp=(G.t1-G.t0)*f;setView(m-sp/2,m+sp/2)};
+function initChart(){const cv=$('#cv');if(!cv)return;const Pt=new Map();let pinch=null,drag=null,moved=false,lastTap=0;const tAt=(px,s,e)=>s+(px-G.left-G.L)/G.pw*(e-s);
+cv.onpointerdown=e=>{if(!G)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}Pt.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+if(Pt.size==2){const[p,q]=[...Pt.values()];pinch={d:Math.hypot(p.x-q.x,p.y-q.y)||1,s:G.t0,e:G.t1,cx:(p.x+q.x)/2};drag=null}else if(Pt.size==1)drag={x:e.clientX,y:e.clientY,py:e.clientY,s:G.t0,e:G.t1,m:null}};
+cv.onpointermove=e=>{if(!Pt.has(e.pointerId)||!G)return;Pt.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(pinch&&Pt.size==2){moved=true;const[p,q]=[...Pt.values()],d=Math.hypot(p.x-q.x,p.y-q.y)||1,cx=(p.x+q.x)/2,sp=(pinch.e-pinch.s)*pinch.d/d,t=tAt(pinch.cx,pinch.s,pinch.e),f=(cx-G.left-G.L)/G.pw;setView(t-f*sp,t-f*sp+sp)}
+else if(drag&&Pt.size==1){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.m&&Math.hypot(dx,dy)>6){moved=true;drag.m=(gv&&Math.abs(dx)>Math.abs(dy))?'h':'v'}
+if(drag.m=='h'){const dt=-dx/G.pw*(drag.e-drag.s);setView(drag.s+dt,drag.e+dt)}else if(drag.m=='v'&&e.pointerType!='mouse'){scrollBy(0,drag.py-e.clientY);drag.py=e.clientY}}};
+const up=e=>{if(!Pt.has(e.pointerId))return;const one=Pt.size==1;Pt.delete(e.pointerId);if(one&&!moved&&e.type=='pointerup'){const n=Date.now();if(n-lastTap<320){gv=null;drawG();lastTap=0}else lastTap=n}
+pinch=null;if(Pt.size==1){const p=[...Pt.values()][0];drag={x:p.x,y:p.y,py:p.y,s:G.t0,e:G.t1,m:null}}else drag=null};
+cv.onpointerup=up;cv.onpointercancel=up;cv.onwheel=e=>{if(!G)return;e.preventDefault();const t=tAt(e.clientX,G.t0,G.t1),sp=(G.t1-G.t0)*Math.exp(e.deltaY*.0015),f=(e.clientX-G.left-G.L)/G.pw;setView(t-f*sp,t-f*sp+sp)}}
+/* szczegóły pomiaru */
+let ED=null;
+function openG(i){ED=S.glu[i];if(!ED)return;const r=ED,d=new Date(r.date),l=lvl(r);
+$('#md').innerHTML=`<div class="modal" onclick="if(event.target==this)closeM()"><div class="sheet"><h2>✎ Szczegóły pomiaru</h2><p class="mu">Pomiar z urządzenia – edytujesz tylko oznaczenie i notatki.</p><div class="g2"><div><label>Data</label><input readonly value="${fmtD(d)}"></div><div><label>Godzina</label><input readonly value="${fmtT(d)}"></div></div>
+<label>Wartość glukozy</label><input readonly class="${l=='ok'?'ok':'bad'}" value="${gfmt(r)} ${r.unit} · ${lvT(l)}"><label>Posiłek</label><select id="eT">${Object.entries(TAG).map(([k,t])=>`<option value="${k}" ${(r.tag||'none')==k?'selected':''}>${t.l}</option>`).join('')}</select>
+<label>Aktywność fizyczna</label><select id="eA">${sel(['','Brak','Lekka','Umiarkowana','Intensywna'],r.activity||'')}</select><label>Stres</label><select id="eS">${sel(['','Niski','Średni','Wysoki'],r.stress||'')}</select>
+<label>Notatki</label>${['Posiłek','Leki','Choroba','Alkohol'].map(f=>`<label class="chk"><input type="checkbox" value="${f}" ${(r.flags||[]).includes(f)?'checked':''}>${f}</label>`).join('')}<label>Własna notatka</label><input id="eN" maxlength="160" value="${esc(r.note||'')}" placeholder="np. śniadanie, spacer…">
+<div class="row" style="margin-top:14px"><button class="btn g" onclick="closeM()">Anuluj</button><button class="btn d" onclick="delG()">Usuń</button><button class="btn" style="flex:1" onclick="saveG()">✓ Zapisz</button></div></div></div>`}
+function saveG(){if(!ED)return;ED.tag=$('#eT').value;ED.activity=$('#eA').value;ED.stress=$('#eS').value;ED.note=$('#eN').value.trim();ED.flags=[...document.querySelectorAll('.sheet .chk input:checked')].map(c=>c.value);save();glog('Zapisano szczegóły pomiaru.');closeM();render()}
+function delG(){if(!ED||!confirm('Usunąć ten pomiar?'))return;S.glu=S.glu.filter(r=>r!==ED);save();closeM();render()}
+function csv(){if(!S.glu.length)return alert('Brak pomiarów do eksportu.');const rows=[['Data','Wynik','Jednostka','Oznaczenie','Aktywność','Stres','Notatki','Notatka'],...S.glu.map(r=>[fmtD(new Date(r.date))+' '+fmtT(new Date(r.date)),gfmt(r),r.unit,TAG[r.tag||'none'].l,r.activity||'',r.stress||'',(r.flags||[]).join(', '),r.note||''])];dl(new Blob(['\uFEFF'+rows.map(x=>x.map(y=>'"'+String(y).replaceAll('"','""')+'"').join(';')).join('\n')],{type:'text/csv;charset=utf-8'}),'glukoza_historia.csv')}
+function dl(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+/* Bluetooth */
+let dev,racp,syncing=false,btOn=false,btMsg='Nie połączono';
+const sf=u=>{let m=u&0xfff,e=(u>>12)&15;if(m&0x800)m-=0x1000;if(e&8)e-=16;return m*Math.pow(10,e)};
+function parseM(v){let i=0;const f=v.getUint8(i++),seq=v.getUint16(i,true);i+=2;const y=v.getUint16(i,true);let d=y?new Date(y,v.getUint8(i+2)-1,v.getUint8(i+3),v.getUint8(i+4),v.getUint8(i+5),v.getUint8(i+6)):new Date();i+=7;
+if(f&1){d=new Date(d.getTime()+v.getInt16(i,true)*6e4);i+=2}let g=null,u='mg/dL';if(f&2){const n=sf(v.getUint16(i,true));if(f&4){u='mmol/L';g=n*1000}else g=n*1e5}
+if(g===null||!isFinite(g)||g<=0||g>1500||isNaN(d))return null;return{seq,value:g,unit:u,date:d.toISOString(),tag:syncing?'none':nextTag,source:'ABRA SMART BT'}}
+async function btConnect(){if(!navigator.bluetooth){alert('Ta przeglądarka nie obsługuje Web Bluetooth. Otwórz aplikację w Chrome na Androidzie (HTTPS).');return}
+try{btMsg='Wybierz glukometr…';render();dev=await navigator.bluetooth.requestDevice({filters:[{services:[0x1808]}],optionalServices:[0x1808]});dev.addEventListener('gattserverdisconnected',()=>{btOn=false;btMsg='Rozłączono';glog('Połączenie Bluetooth zostało przerwane.');render()});glog('Wybrano: '+(dev.name||'ABRA SMART BT'));
+const sv=await(await dev.gatt.connect()).getPrimaryService(0x1808),m=await sv.getCharacteristic(0x2A18);await m.startNotifications();m.addEventListener('characteristicvaluechanged',e=>{try{addG(parseM(e.target.value))}catch(x){glog('Błąd odczytu: '+x.message)}});
+racp=await sv.getCharacteristic(0x2A52);await racp.startNotifications();racp.addEventListener('characteristicvaluechanged',e=>{const v=e.target.value;if(v.byteLength>1&&v.getUint8(0)==6){syncing=false;glog('Odpowiedź RACP: '+(v.getUint8(1)==1?'operacja zakończona':'kod '+v.getUint8(1)))}});
+btOn=true;btMsg='Połączono: '+(dev.name||'ABRA SMART BT');glog('Połączono z usługą Glucose (0x1808).');render();await sync()}
+catch(e){btOn=false;const nf=e&&(e.name=='NotFoundError'||/cancel/i.test(e.message||''));btMsg=nf?'Nie wybrano urządzenia':'Nie udało się połączyć';glog(nf?'Anulowano wybór urządzenia.':'Błąd połączenia: '+(e&&e.message))}render()}
+async function sync(){if(!racp)return;try{syncing=true;await racp.writeValueWithResponse(new Uint8Array([1,1]));glog('Wysłano żądanie pobrania zapisanych pomiarów.')}catch(e){syncing=false;glog('Nie udało się pobrać historii: '+e.message)}}
+function btOff(){try{if(dev&&dev.gatt.connected)dev.gatt.disconnect()}catch(e){}}
+/* ===== PROFIL ===== */
+function setP(k,v){S.prof[k]=v;if(k=='w'){S.wt=S.wt.filter(x=>x.d!=today());S.wt.push({d:today(),w:v})}save();render()}
+function vProf(){const p=S.prof,g=goals(),i=(l,k,s)=>`<div><label>${l}</label><input type="text" inputmode="${s=='.1'?'decimal':'numeric'}" data-n="${s=='.1'?'d':'i'}" value="${p[k]}" onchange="setP('${k}',+this.value)"></div>`;
+return `<div class="card"><h2>Dane osobiste</h2><div class="g2"><div><label>Płeć</label><select onchange="setP('sex',this.value)"><option value="k" ${p.sex=='k'?'selected':''}>Kobieta</option><option value="m" ${p.sex=='m'?'selected':''}>Mężczyzna</option></select></div>${i('Wiek','age')}${i('Wzrost (cm)','h')}${i('Waga (kg)','w','.1')}</div></div>
+<div class="card"><h2>Cele</h2><div class="g2">${i('Waga docelowa (kg)','gw','.1')}<div><label>Aktywność</label><select onchange="setP('act',+this.value)">${[[1.2,'Siedzący tryb życia'],[1.4,'Lekka (1–3 treningi)'],[1.55,'Umiarkowana (3–5)'],[1.75,'Duża (6–7)']].map(a=>`<option value="${a[0]}" ${p.act==a[0]?'selected':''}>${a[1]}</option>`).join('')}</select></div>${i('Dzienny cel wody (ml)','wg',50)}</div>
+<label>Tempo chudnięcia: ${p.rate} kg / tydzień</label><input type="range" min="0.25" max="1" step="0.25" value="${p.rate}" onchange="setP('rate',+this.value)"><div class="mu" style="margin-top:6px">Wyliczony cel: <b>${g.k} kcal</b> · B ${g.p} g · W ${g.c} g · T ${g.f} g (BMR ${g.bmr}, TDEE ${g.tdee}). To szacunki, nie porada medyczna.</div></div>
+<div class="card"><h2>Zakres glukozy na wykresie</h2><div class="g2">${i('Dolna granica (mg/dL)','low')}${i('Górna granica (mg/dL)','high')}</div><p class="mu">Pomoc wizualna, nie indywidualny zakres docelowy ani ocena medyczna.</p></div>
+<div class="card"><h2>🔔 Przypomnienia o piciu</h2><label class="chk"><input type="checkbox" ${S.rem.on?'checked':''} onchange="remOn(this.checked)">Włącz przypomnienia</label><div class="g3"><div><label>Od godz.</label><input type="text" inputmode="numeric" data-n="i" maxlength="2" value="${S.rem.from}" onchange="setR('from',+this.value)"></div><div><label>Do godz.</label><input type="text" inputmode="numeric" data-n="i" maxlength="2" value="${S.rem.to}" onchange="setR('to',+this.value)"></div><div><label>Co ile</label><select onchange="setR('every',+this.value)">${[1,2,3].map(v=>`<option value="${v}" ${S.rem.every==v?'selected':''}>${v} h</option>`).join('')}</select></div></div><div class="row" style="margin-top:10px"><button class="btn g" onclick="testRem()">Wyślij test</button></div><p class="mu">${remSt()}${S.rem.push?' Przypomnienia z serwera: aktywne.':(pushOk()?'':' Serwer przypomnień nie jest jeszcze skonfigurowany – działają przypomnienia w aplikacji.')}</p><p class="mu">Przypomnienia pojawiają się, gdy aplikacja jest otwarta lub działa w tle. Po osiągnięciu dziennego celu są pomijane. Dla najlepszego efektu dodaj stronę do ekranu głównego telefonu.</p></div>
+<div class="card"><h2>Kopia danych</h2><p class="mu">Dane są w pamięci przeglądarki. Zapisz kopię przed czyszczeniem danych lub zmianą urządzenia.</p><div class="g2"><button class="btn g" onclick="dl(new Blob([JSON.stringify(S)],{type:'application/json'}),'wellness_kopia.json')">Zapisz JSON</button><button class="btn g" onclick="$('#rf').click()">Przywróć kopię</button></div><input type="file" id="rf" accept=".json" hidden onchange="restore(this.files[0])"><button class="btn d" style="margin-top:8px" onclick="if(confirm('Usunąć wszystkie dane?')){S=def();save();render()}">Usuń wszystkie dane</button></div>`}
+async function restore(f){if(!f)return;try{const x=JSON.parse(await f.text());S={...def(),...x,prof:{...def().prof,...x.prof}};save();render()}catch(e){alert('Nie udało się wczytać kopii.')}}
+/* ===== PRZYPOMNIENIA ===== */
+const remSt=()=>!('Notification' in window)?'Ta przeglądarka nie obsługuje powiadomień.':({granted:'Zgoda na powiadomienia: tak.',denied:'Powiadomienia są zablokowane w ustawieniach przeglądarki dla tej strony.',default:'Zgoda na powiadomienia: jeszcze nie udzielona.'}[Notification.permission]);
+function setR(k,v){const R=S.rem;v=+v||0;if(k=='from')R.from=Math.min(23,Math.max(0,v));else if(k=='to')R.to=Math.min(24,Math.max(1,v));else R.every=v||2;if(R.to<=R.from)R.to=Math.min(24,R.from+1);R.last=Date.now();save();render()}
+async function remOn(c){if(c){if(!('Notification' in window)){alert('Ta przeglądarka nie obsługuje powiadomień.');S.rem.on=false;save();return render()}
+const p=Notification.permission=='granted'?'granted':await Notification.requestPermission();if(p!='granted'){S.rem.on=false;save();alert('Do przypomnień potrzebna jest zgoda na powiadomienia. Włącz ją w ustawieniach strony w przeglądarce.');return render()}S.rem.last=Date.now()}S.rem.on=c;save();render();c?pushEnable():pushOff()}
+async function notify(t,b){try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)return await r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:'woda',renotify:true,vibrate:[100,50,100]});new Notification(t,{body:b,icon:'icon-192.png'})}catch(e){}}
+function testRem(){if(!('Notification' in window)||Notification.permission!='granted')return alert('Najpierw włącz przypomnienia i zezwól na powiadomienia.');notify('💧 Test przypomnienia','Powiadomienia działają.')}
+function checkRem(){const R=S.rem;if(!R.on||R.push||!('Notification' in window)||Notification.permission!='granted')return;const n=new Date(),st=R.from*60,en=R.to*60,cur=n.getHours()*60+n.getMinutes(),step=R.every*60;if(cur<st||cur>en)return;
+const slot=st+Math.floor((cur-st)/step)*step,ts=new Date(n.getFullYear(),n.getMonth(),n.getDate(),0,slot).getTime();if(ts<=R.last)return;R.last=ts;save();
+const t=wtot(),g=S.prof.wg;if(t>=g)return;notify('💧 Czas na wodę','Wypito '+t+' z '+g+' ml ('+r0(t/g*100)+'%). Dodaj szklankę!')}
+/* ===== PUSH Z SERWERA (Cloudflare Worker) ===== */
+const PUSH={url:'https://wellness-push.hestiobot.workers.dev',key:'BKu4p_tZeDzNk07v3bxSl9FiDFLRmnUDHx1AEbF0PKT4E3pIXto8_07Lj6TBnQVzJDbACrgzSOD9-O0myyyQI8Y'};
+const pushOk=()=>!/TWOJA-NAZWA|WKLEJ_/.test(PUSH.url+PUSH.key)&&'PushManager' in window&&!!navigator.serviceWorker;
+const u8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
+let pT=null;
+function pushSoon(ms=15000){if(!S.rem||!S.rem.on||!S.rem.push)return;clearTimeout(pT);pT=setTimeout(pushSync,ms)}
+async function pushSub(){const reg=await navigator.serviceWorker.ready;return await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(PUSH.key)})}
+async function pushSync(){try{const s=await pushSub(),R=S.rem,r=await fetch(PUSH.url+'/api/sync',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subscription:s.toJSON(),settings:{enabled:R.on,startHour:R.from,endHour:Math.min(23,R.to),intervalHours:Math.max(1,Math.round(R.every)),waterGoalMl:S.prof.wg},progress:{date:today(),waterMl:wtot()}})});return r.ok}catch(e){return false}}
+async function pushEnable(){if(!pushOk())return;if(await pushSync()){S.rem.push=true;save();render()}}
+async function pushOff(){S.rem.push=false;save();if(!pushOk())return;try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s){await fetch(PUSH.url+'/api/unsubscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:s.endpoint})});await s.unsubscribe()}}catch(e){}render()}
+/* ===== START ===== */
+function vHome(){const g=goals(),t=sum(S.log[today()]||[]),wt=wtot(),wg=S.prof.wg,last=sorted()[0],lv=last&&lvl(last),cur=S.wt.length?[...S.wt].sort((a,b)=>a.d<b.d?-1:1).pop().w:S.prof.w;
+const T=(go,ico,ttl,val,sub,pc,col)=>`<button class="card tile" style="border-left:5px solid ${col}" onclick="go('${go}')"><div class="row sp"><h3>${ico} ${ttl}</h3><span class="mu">›</span></div><div class="big" style="color:${col}">${val}</div><div class="mu">${sub}</div>${pc==null?'':`<div class="bar" style="margin-top:8px"><i style="width:${pc}%;background:${col}"></i></div>`}</button>`;
+return `<p class="mu" style="margin:12px 2px 0">${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</p>`+
+T('water','💧','Nawodnienie',wt+' ml','cel '+wg+' ml · '+r0(wt/wg*100)+'%',Math.min(100,wt/wg*100),'var(--wa)')+
+T('diet','🍽️','Kalorie',r0(t.k)+' kcal',(g.k-t.k>=0?'zostało '+r0(g.k-t.k):'ponad o '+r0(t.k-g.k))+' kcal · waga '+cur+' kg (cel '+S.prof.gw+' kg)',Math.min(100,t.k/g.k*100),'var(--di)')+
+T('glu','🩸','Glukoza',last?gfmt(last)+' '+last.unit:'—',last?lvT(lv)+' · '+fmtD(new Date(last.date))+' '+fmtT(new Date(last.date)):'Brak pomiarów',null,last&&lv!='ok'?'var(--gl)':'var(--wa)')}
+const go=t=>{tab=t;anim=true;scrollTo(0,0);render()};
+const TABS=[['home','🏠','Start','💧 Wellness','Nawodnienie · waga · glukoza'],['water','💧','Woda','💧 Nawodnienie','Dzienny bilans wody'],['diet','🍽️','Dieta','🍽️ Dieta i waga','Kalorie, makroskładniki, postępy'],['glu','🩸','Cukier','🩸 Poziom glukozy','Glukometr Bluetooth i wpisy ręczne'],['prof','⚙️','Profil','⚙️ Profil i cele','Wspólne dane dla wszystkich modułów']];
+function render(){const T=TABS.find(t=>t[0]==tab);$('#ht').textContent=T[3];$('#hs').textContent=T[4];
+$('#nav').innerHTML=TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join('');
+const y=scrollY,ap=$('#app');ap.className=anim?'enter':'';anim=false;ap.innerHTML={home:vHome,water:vWater,diet:vDiet,glu:vGlu,prof:vProf}[tab]();justAdded=false;
+if(tab=='water'){const g=$('#wgrp');if(g)requestAnimationFrame(()=>requestAnimationFrame(()=>g.style.transform='translateY('+wNext+'px)'))}
+if(tab=='glu'){requestAnimationFrame(()=>{drawG();initChart();lp()})}scrollTo(0,y)}
+addEventListener('resize',()=>{if(tab=='glu')drawG()});
+if(!S.wt.length)S.wt.push({d:today(),w:S.prof.w});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+setInterval(checkRem,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRem()});checkRem();
+if(S.rem.on&&S.rem.push)pushSoon(3000);
+</script></body></html>
 
