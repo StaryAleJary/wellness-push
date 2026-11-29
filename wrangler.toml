@@ -3,13 +3,13 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-ALLOWED_ORIGIN = "https://github.io"
+ALLOWED_ORIGIN = "https://staryalejary.github.io"
 VAPID_SUBJECT = "mailto:hestiobot@gmail.com"
+VAPID_PUBLIC_KEY = "BKu4p_tZeDzNk07v3bxSl9FiDFLRmnUDHx1AEbF0PKT4E3pIXto8_07Lj6TBnQVzJDbACrgzSOD9-O0myyyQI8Y"
 
 [[kv_namespaces]]
 binding = "WELLNESS_KV"
 id = "26e8ea01ec764d67954af5b6a942a0ac"
 
 [triggers]
-crons = ["*/15 * * * *"]
-
+crons = ["*/10 * * * *"]
